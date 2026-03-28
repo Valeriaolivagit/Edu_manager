@@ -1,0 +1,9 @@
+package com.springedumanager.web.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.springedumanager.web.entities.User;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    
+}

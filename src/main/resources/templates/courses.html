@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses</title>
+</head>
+
+<body>
+    <table>
+        <thead>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Duración</th>
+            <th>Fecha de creación</th>
+            <th>Activo</th>
+        </thead>
+        <tbody>
+            <tr th:each="course : ${courses}">
+                <td th:text="${course.name}"></td>
+                <td th:text="${course.description}"></td>
+                <td th:text="${course.credits}"></td>
+                <td th:text="${course.creation_date}"></td>
+                <td th:text="${course.active}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>
