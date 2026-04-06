@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Cursos')}"></head>
+
+<body>
+    <!-- navbar -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container mt-4">
+
+        <h2>Lista de Cursos</h2>
+
+        <a th:href="@{/courses/new}" class="btn btn-primary mb-3">
+            Nuevo Usuario
+        </a>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripcion</th>
+                    <th>Duración</th>
+                    <th>Fecha de creación</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="course : ${courses}">
+                    <td th:text="${course.name}"></td>
+                    <td th:text="${course.description}"></td>
+                    <td th:text="${course.duration} + (${course.duration} == 1 ? ' día' : ' días')"></td>
+                    <td th:text="${course.creation_date}"></td>
+                    <td>
+                        <span class="badge" th:classappend="${course.active} ? 'bg-success' : 'bg-danger'"
+                            th:text="${course.active} ? 'Activo' : 'Inactivo'">
+                        </span>
+                    </td>
+                    <td>
+                        <a th:href="@{/courses/edit/{id}(id=${course.id})}" class="btn btn-warning btn-sm">Editar</a>
+
+                        <a th:href="@{/courses/delete/{id}(id=${course.id})}" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

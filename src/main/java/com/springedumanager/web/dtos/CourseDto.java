@@ -4,18 +4,18 @@ public class CourseDto {
     private Long id;
     private String name;
     private String description;
-    private int credits;
+    private int duration;
     private String creation_date;
     private boolean active;
     
     public CourseDto() {
     }
 
-    public CourseDto(Long id, String name, String description, int credits, String creation_date, boolean active) {
+    public CourseDto(Long id, String name, String description, int duration, String creation_date, boolean active) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.credits = credits;
+        this.duration = duration;
         this.creation_date = creation_date;
         this.active = active;
     }
@@ -32,8 +32,8 @@ public class CourseDto {
         return description;
     }
 
-    public int getCredits() {
-        return credits;
+    public int getDuration() {
+        return duration;
     }
 
     public String getCreation_date() {

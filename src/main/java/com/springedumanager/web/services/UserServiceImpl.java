@@ -10,7 +10,7 @@ import com.springedumanager.web.entities.User;
 import com.springedumanager.web.repositories.UserRepository;
 
 @Service
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService {
     private final UserRepository repository;
 
     public UserServiceImpl(UserRepository _repository) {
@@ -18,13 +18,48 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public List<UserDto> findUsers(){
+    public List<UserDto> findUsers(String value) {
         List<User> users;
-        users = this.repository.findAll();
+
+        if (value == null || value.isEmpty()) {
+            users = this.repository.findAll();
+        } else {
+            users = this.repository.findByFirstNameContaining(value);
+        }
 
         return users.stream()
                 .map(user -> new UserDto(user.getId(), user.getFirstName(),
                         user.getLastName(), user.getEmail()))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void saveUser(UserDto _user) {
+        User user = new User();
+
+        if (_user.getId() != null) {
+            user.setId(_user.getId());
+        }
+
+        user.setFirstName(_user.getFirstName());
+        user.setLastName(_user.getLastName());
+        user.setEmail(_user.getEmail());
+
+        this.repository.save(user);
+    }
+
+    @Override
+    public UserDto getUserById(Long id) {
+        User userFound = this.repository.findById(id).orElse(null);
+
+        if (userFound == null)
+            return null;
+
+        return new UserDto(userFound.getId(), userFound.getFirstName(), userFound.getLastName(), userFound.getEmail());
+    }
+
+    @Override
+    public void deleteUser(Long id) {
+        this.repository.deleteById(id);
     }
 }

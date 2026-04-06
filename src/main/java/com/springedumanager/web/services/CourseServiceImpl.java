@@ -24,7 +24,7 @@ public class CourseServiceImpl implements CourseService {
 
         return courses.stream()
                 .map(course -> new CourseDto(course.getId(), course.getName(), course.getDescription(),
-                        course.getCredits(), course.getCreation_date(), course.isActive()))
+                        course.getDuration(), course.getCreation_date(), course.isActive()))
                 .collect(Collectors.toList());
     }
 }

@@ -15,7 +15,7 @@ public class Course {
     private Long id;
     private String name;
     private String description;
-    private int credits;
+    private int duration;
     private String creation_date;
     private boolean active = true;
     
@@ -46,12 +46,12 @@ public class Course {
         this.description = description;
     }
 
-    public int getCredits() {
-        return credits;
+    public int getDuration() {
+        return duration;
     }
 
-    public void setCredits(int credits) {
-        this.credits = credits;
+    public void setDuration(int duration) {
+        this.duration = duration;
     }
 
     public String getCreation_date() {
