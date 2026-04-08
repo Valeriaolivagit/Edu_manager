@@ -12,4 +12,6 @@ public interface UserService {
       UserDto getUserById(Long id);
 
       void deleteUser(Long id);
+
+      void register(UserDto user);
 }

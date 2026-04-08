@@ -1,0 +1,72 @@
+.logo-img {
+    width: 40px;
+    height: auto;
+}
+
+.logo-pag {
+    width: 100px;
+    height: auto;
+}
+
+.card {
+    max-width: 450px;
+    width: 100%;
+}
+
+.card-bg-head {
+    background-color: rgb(169, 208, 246)
+}
+
+.card-bg-body {
+    background-color: rgb(246, 255, 255);
+}
+
+.btn-search-outline {
+    color: #0C304A;
+    border-color: #0C304A;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-search-hover {
+    background-color: #0C304A;
+    color: #ffffff;
+    border-color: #0C304A;
+}
+
+.btn-custom-hover:hover {
+    color: #ebebeb;
+    border-color: #023559;
+
+}
+
+.btn-custom {
+    color: #02243d;
+    background-color: #5dc1b8;
+    border-color: #0C304A;
+
+}
+
+.form-floating.position-relative .form-control {
+    padding-right: 2.5rem;
+}
+
+.eyestyle {
+    position: absolute;
+    top: 45%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer !important;
+    z-index: 10;
+    font-size: 1.3rem;
+    color: #02243d;
+}
+
+.tooltip-inner {
+    background-color: rgb(230, 254, 254);
+    color: rgb(3, 3, 68);
+    border: 2px solid #0C304A;
+    border-radius: 4px;
+}
+
