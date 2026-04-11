@@ -111,7 +111,11 @@ VALUES ('admin@mail.com', 'Administrador', 'Maestro', '$2a$10$X2dxjVJ1NvwpQRzi8Y
 - Mejoras en los formularios y validaciones
 
 # Video demostrativo
+Video de la aplicación web:
 https://drive.google.com/file/d/1meYMJfwbgoy8QxeIOpbbdIZyKX_bSe4u/view?usp=sharing
+
+Pruebas en Postman:
+https://drive.google.com/file/d/1rFet8WqR6G1IpDiVowvdZWkE0G24XTp8/view?usp=sharing
 
 # Comentarios finales
 Proyecto desarrollado con fines acad+emicos como parte del Bootcamp Fullstack Java.
