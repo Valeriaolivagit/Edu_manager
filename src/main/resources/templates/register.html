@@ -1,40 +1,105 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <!-- head -->
 
 <head th:replace="~{fragments/head :: head('Usuarios')}"></head>
 
-<body>
-    <!-- navbar -->
+<body class="d-flex flex-column min-vh-100">
+
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
-    <div class="container mt-3">
-        <div class="row">
-            <h1>Register</h1>
-        </div>
-        <div class="row">
-            <form th:action="@{/register}" th:object="${user}" method="post">
-                <p>
-                    <label for="firstName"> Nombre </label>
-                    <input type="text" th:field="*{firstName}" />
-                </p>
-                <p>
-                    <label for="lastName"> Apellidos </label>
-                    <input type="text" th:field="*{lastName}" />
-                </p>
-                <p>
-                    <label for="email"> Email </label>
-                    <input type="text" th:field="*{email}" />
-                </p>
-                <p>
-                    <label for="password"> Contraseña </label>
-                    <input type="password" th:field="*{password}" />
-                </p>
-                <button type="submit">Registrar</button>
-            </form>
+    <div class="flex-grow-1">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 mt-4">
+                    <div class="card border-dark mx-2 card-bg">
+                        <div class="card-header card-bg-head">
+                            <h3 class="text-center mt-1"
+                                th:text="${user.id != null ? 'Editar usuario' : 'Formulario de Registro'}"></h3>
+                        </div>
+
+                        <div class="card-body text-center">
+                            <form th:action="${user.id != null ? '/users/save' : '/register'}" th:object="${user}"
+                                method="post">
+                                <input type="hidden" th:field="*{id}" th:if="${user.id != null}" />
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" placeholder="" th:field="*{firstName}"
+                                        required>
+                                    <label for="firstName"><i class="bi bi-person-fill"></i> Nombre</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" th:field="*{lastName}" placeholder=""
+                                        required>
+                                    <label for="lastName"><i class="bi bi-person"></i> Apellidos</label>
+                                </div>
+                                <div class="form-floating mb-1">
+                                    <input type="email" class="form-control" th:field="*{email}" id="email"
+                                        placeholder="" required
+                                        th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}">
+                                    <label for="email">🖂 Correo electrónico</label>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-12">
+                                        <div id="emailErrorText" class="text-center ps-2 
+                                        small mb-2 mt-0 p-1 bg-warning-subtle rounded border-bg-warning d-none"
+                                            th:classappend="${#fields.hasErrors('email')}? 'd-block' : 'd-none'"
+                                            th:if="${#fields.hasErrors('email')}"
+                                            th:text="${#fields.errors('email')[0]}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div th:if="${user.id == null}">
+                                    <div class="row mt-1">
+                                        <div class="col-6">
+                                            <div class="form-floating">
+                                                <input type="password" class="form-control" th:field="*{password}"
+                                                    id="password" data-bs-toggle="tooltipPass" data-bs-placement="left"
+                                                    data-bs-html="true"
+                                                    data-bs-title="La contraseña debe tener entre 8 a 20 caracteres."
+                                                    placeholder="" minlength="8" maxlength="20" required>
+                                                <label for="password">🔒 Contraseña</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="form-floating">
+                                                <input type="password" class="form-control" name="confirmPass"
+                                                    id="confirmPass" placeholder="" minlength="8" maxlength="20"
+                                                    required
+                                                    th:classappend="${errorPassword != null} ? 'is-invalid' : ''">
+                                                <label for="confirmPass">🔐 Confirmar </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 pt-1">
+                                            <div id="passErrorText" class="invalid-feedback text-center ps-2 
+                                        small mt-0 p-0 bg-warning-subtle rounded border-bg-warning d-none"
+                                                th:text="${errorPassword}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <th:block th:if="${user.id != null}">
+                                    <input type="hidden" th:field="*{password}" th:if="${user.id != null}" />
+                                    <input type="hidden" th:field="*{role}" th:if="${user.id != null}" />
+                                </th:block>
+
+                                <button type="submit" class="btn btn-primary text-center"
+                                    th:text="${user.id != null ? 'Actualizar' : 'Registrar'}"></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <script src="/javascript/jquery-3.7.1.min.js"></script>
+    <script src="/javascript/register.js"></script>
+    <div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 
 </html>

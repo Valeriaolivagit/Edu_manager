@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- head -->
+
+<head th:replace="~{fragments/head :: head('Cursos')}"></head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="flex-grow-1">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4 mt-4">
+                    <div class="card border-dark mx-2 card-bg">
+                        <div class="card-header card-bg-head">
+                            <h3 class="text-center mt-1"
+                                th:text="${course.id != null ? 'Editar curso' : 'Registrar nuevo curso'}"></h3>
+                        </div>
+
+                        <div class="card-body text-center">
+                            <form th:action="@{/courses/saveCourse}" th:object="${course}" method="post">
+                                <input type="hidden" th:field="*{id}" th:if="${course.id != null}" />
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" placeholder="" th:field="*{name}" required>
+                                    <label for="name">📑 Nombre del curso</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" th:field="*{description}" placeholder=""
+                                        required>
+                                    <label for="description">✍🏻 Descripción</label>
+                                </div>
+                                <div class="form-floating mb-1">
+                                    <input type="number" class="form-control" th:field="*{duration}" id="duration"
+                                        placeholder="" min="1" required>
+                                    <label for="duration">⏳ Duración (días)</label>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-12">
+                                        <div id="durationErrorText" class="invalid-feedback text-center ps-2 
+                                        small mb-2 mt-0 p-1 bg-warning-subtle rounded border-bg-warning d-none"
+                                            th:text="${errorDuration}">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <th:block th:if="${course.id != null}">
+                                    <input type="hidden" th:field="*{creationDate}" th:if="${course.id != null}" />
+                                    <input type="hidden" th:field="*{active}" th:if="${course.id != null}" />
+                                </th:block>
+
+                                <button type="submit" class="btn btn-primary text-center"
+                                    th:text="${course.id != null ? 'Actualizar' : 'Registrar'}"></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="/javascript/jquery-3.7.1.min.js"></script>
+    <script src="/javascript/courses.js"></script>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+
+</html>

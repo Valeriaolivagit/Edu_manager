@@ -1,54 +1,78 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:replace="~{fragments/head :: head('Cursos')}"></head>
 
-<body>
-    <!-- navbar -->
+<body class="d-flex flex-column min-vh-100">
+
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
-    <div class="container mt-4">
+    <div class="container-fluid mt-4">
+        <div class="row text-center">
+            <div class="col">
+                <h2><i class="bi bi-people"></i> Lista de Cursos</h2>
+            </div>
+        </div>
+        <div class="row justify-content-start align-items-center">
+            <div class="col-md-2 text-center ms-2 pe-0" sec:Authorize="hasRole('ADMIN')">
+                <a th:href="@{/courses/addCourse}" class="btn btn-primary mb-3">
+                    <i class="bi bi-plus-circle"></i> Agregar curso
+                </a>
+            </div>
+            <div class="col-md-6 me-3 ps-0 ms-4">
+                <form th:action="@{/courses}" method="get" class="input-group mb-3">
+                    <input type="text" name="filter" th:value="${filter}" class="form-control"
+                        placeholder="Buscar curso..." />
+                    <button type="submit" class="btn btn-outline-primary d-inline"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
 
-        <h2>Lista de Cursos</h2>
-
-        <a th:href="@{/courses/new}" class="btn btn-primary mb-3">
-            Nuevo Usuario
-        </a>
-        <table class="table table-striped">
-            <thead>
+    <div class="container-fluid ps-4 pe-4">
+        <table class="table table-striped table-bordered text-center">
+            <thead class="table table-dark">
                 <tr>
                     <th>Nombre</th>
                     <th>Descripcion</th>
                     <th>Duración</th>
                     <th>Fecha de creación</th>
                     <th>Activo</th>
-                    <th>Acciones</th>
+                    <th sec:Authorize="hasRole('ADMIN')">Acciones</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr th:each="course : ${courses}">
                     <td th:text="${course.name}"></td>
                     <td th:text="${course.description}"></td>
                     <td th:text="${course.duration} + (${course.duration} == 1 ? ' día' : ' días')"></td>
-                    <td th:text="${course.creation_date}"></td>
+                    <td th:text="${course.creationDate}"></td>
                     <td>
                         <span class="badge" th:classappend="${course.active} ? 'bg-success' : 'bg-danger'"
                             th:text="${course.active} ? 'Activo' : 'Inactivo'">
                         </span>
                     </td>
-                    <td>
-                        <a th:href="@{/courses/edit/{id}(id=${course.id})}" class="btn btn-warning btn-sm">Editar</a>
+                    <td sec:Authorize="hasRole('ADMIN')">
+                        <form th:action="@{/courses/editCourse}" method="get" class="d-inline">
+                            <input type="hidden" name="id" th:value="${course.id}" />
+                            <button type="submit" class="btn btn-warning"
+                                onclick="return confirm('¿Esta seguro de querer editar este curso?')">Editar</button>
+                        </form>
 
-                        <a th:href="@{/courses/delete/{id}(id=${course.id})}" class="btn btn-danger btn-sm">Eliminar</a>
+                        <form th:action="@{/courses/deleteCourse}" method="post" class="d-inline">
+                            <input type="hidden" name="id" th:value="${course.id}" />
+                            <button type="submit" class="btn btn-danger"
+                                onclick="return confirm('¿Esta seguro de querer eliminar este curso?')"><i
+                                    class="bi bi-trash3"></i></button>
+                        </form>
                     </td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <!-- footer -->
     <div th:replace="~{fragments/footer :: footer}"></div>
-
 </body>
 
 </html>

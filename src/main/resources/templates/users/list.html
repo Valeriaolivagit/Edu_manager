@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <!-- head -->
 
@@ -7,23 +7,22 @@
 
 <body class="d-flex flex-column min-vh-100">
 
-    <!-- navbar -->
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <div class="container-fluid mt-4">
         <div class="row text-center">
             <div class="col">
-                <h2><i class="bi bi-people"></i> Lista de Usuarios</h2>
+                <h2><i class="bi bi-people"></i> Lista de Estudiantes</h2>
             </div>
         </div>
 
         <div class="row justify-content-start align-items-center">
-            <div class="col-md-2 text-center ms-2 pe-0">
-                <a th:href="@{/users/new}" class="btn btn-primary mb-3">
-                    <i class="bi bi-person-fill-add"></i> Nuevo Usuario
+            <div class="col-md-2 text-center ms-2 pe-0" sec:Authorize="hasRole('ADMIN')">
+                <a th:href="@{/register}" class="btn btn-primary mb-3">
+                    <i class="bi bi-person-fill-add"></i> Nuevo Estudiante
                 </a>
             </div>
-            <div class="col-md-6 me-3 ps-0">
+            <div class="col-md-6 me-3 ps-0 ms-4">
                 <form th:action="@{/users}" method="get" class="input-group mb-3">
                     <input type="text" name="filter" th:value="${filter}" class="form-control"
                         placeholder="Buscar usuario..." />
@@ -41,7 +40,7 @@
                     <th>Nombre</th>
                     <th>Apellido</th>
                     <th>Email</th>
-                    <th>Acciones</th>
+                    <th sec:Authorize="hasRole('ADMIN')">Acciones</th>
                 </tr>
             </thead>
 
@@ -50,15 +49,18 @@
                     <td th:text="${user.firstName}"></td>
                     <td th:text="${user.lastName}"></td>
                     <td th:text="${user.email}"></td>
-                    <td>
+                    <td sec:Authorize="hasRole('ADMIN')">
                         <form th:action="@{/users/edit}" method="get" class="d-inline">
                             <input type="hidden" name="id" th:value="${user.id}" />
-                            <button type="submit" class="btn btn-warning">Editar</button>
+                            <button type="submit" class="btn btn-warning"
+                                onclick="return confirm('¿Esta seguro de querer editar este usuario?')">Editar</button>
                         </form>
 
                         <form th:action="@{/users/delete}" method="post" class="d-inline">
                             <input type="hidden" name="id" th:value="${user.id}" />
-                            <button type="submit" class="btn btn-danger"><i class="bi bi-trash3"></i></button>
+                            <button type="submit" class="btn btn-danger"
+                                onclick="return confirm('¿Esta seguro de querer eliminar este usuario?')"><i
+                                    class="bi bi-trash3"></i></button>
                         </form>
                     </td>
                 </tr>
@@ -66,7 +68,6 @@
         </table>
     </div>
 
-    <!-- footer -->
     <div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
  * Controlador encargado de gestionar la página principal
  * del sistema.
  * 
- * Encargado de gestionar las peticiones a la raiz del sitio, 
+ * Encargado de gestionar las peticiones a la raiz del sitio,
  * sirviendo como punto de inicio para la navegación del usuario.
  *
  * @author Valeria Oliva Valdes
@@ -17,15 +17,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("")
 public class HomeController {
-
     /**
      * Renderiza la página de inicio.
      * 
-     * @return El nombre de la vista {@code index} que será 
-     * procesado por Thymeleaf.
+     * @return El nombre de la vista {@code index} que será
+     *         procesado por Thymeleaf.
      */
     @GetMapping("/")
     public String index() {
         return "index";
     }
+
 }

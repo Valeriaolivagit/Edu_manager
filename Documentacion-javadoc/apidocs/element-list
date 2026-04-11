@@ -1,0 +1,8 @@
+com.springedumanager.web
+com.springedumanager.web.config
+com.springedumanager.web.controllers
+com.springedumanager.web.dtos
+com.springedumanager.web.entities
+com.springedumanager.web.repositories
+com.springedumanager.web.rest
+com.springedumanager.web.services

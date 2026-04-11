@@ -1,18 +1,21 @@
 <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-       <!--Logo-->
-          <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
-            <img th:src="@{/image/Logo-edu-manager-sinbg.png}" alt="LogoEduManager" 
-              class="d-inline-block align-text-top logo-img">
-             EduManager
-          </a>
+        <!--Logo-->
+        <div class="col-lg-2 d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center m-0" th:href="@{/}">
+                <img th:src="@{/image/Logo-edu-manager-sinbg.png}" alt="LogoEduManager"
+                    class="d-inline-block align-text-top logo-img">
+                EduManager
+            </a>
+        </div>
+
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <div class="collapse navbar-collapse col-lg-10" id="navbarSupportedContent">
+               <ul class="navbar-nav col-lg-7 justify-content-center">
 
                 <li class="nav-item">
                     <a class="nav-link active" th:href="@{/}">Home</a>
@@ -30,25 +33,29 @@
                     <a class="nav-link active" th:href="@{/courses}">Cursos</a>
                 </li>
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link active" th:href="@{/users}">Usuarios</a>
+                    <a class="nav-link active" th:href="@{/users}">Estudiantes</a>
                 </li>
+            </ul>
+
+            <ul class="navbar-nav col-lg-3 justify-content-center align-items-center text-nowrap">
                 <li class="nav-item" sec:authorize="isAuthenticated()">
                     <span class="nav-link disabled text-light">
-                        Hola, <span sec:authentication="name">Usuario</span>
-                    </span>
+                        ¡Bienvenido/a, <span
+                            th:text="${usuario != null ? usuario : #authentication.name}">Usuario</span>!</span>
                 </li>
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link active" th:href="@{/perfil}">
+                    <a class="nav-link disabled" th:href="@{/perfil}">
                         <i class="bi bi-person-square nav-fs"></i> Mi perfil</a>
                 </li>
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <form th:action="@{/logout}" method="post">
+                    <form th:action="@{/logout}" method="post" class="m-0">
                         <button class="btn nav-link btn-custom-outline btn-custom-hover d-inline">
                             <i class="bi bi-door-open fs-6" id="logoutIcon"></i>
                             Cerrar sesión</button>
                     </form>
                 </li>
             </ul>
+
         </div>
     </div>
 </nav>

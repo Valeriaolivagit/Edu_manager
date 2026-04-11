@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <!-- head -->
 
@@ -18,8 +19,7 @@
                 <form th:action="@{/login}" method="POST">
                     <div class="form-floating mb-3">
                         <input type="email" class="form-control" id="email" name="email" placeholder=""
-                            th:classappend="${param.error !=null} ? 'is-invalid' : ''"
-                            oninput="clearError(this)">
+                            th:classappend="${param.error !=null} ? 'is-invalid' : ''" oninput="clearError(this)">
                         <label for="email">🧑🏻‍💻 Correo electrónico</label>
                     </div>
                     <div class="form-floating mb-2 position-relative">
@@ -40,6 +40,8 @@
         </div>
     </div>
 
+    <script src="/javascript/jquery-3.7.1.min.js"></script>
+    <script src="/javascript/login.js"></script>
     <div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 
